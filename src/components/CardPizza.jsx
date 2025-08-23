@@ -26,7 +26,10 @@ const CardPizza = ({ name, price, ingredients, img }) => {
   );
 };
 
-export default CardPizza;*/
+export default CardPizza;
+
+
+
 const CardPizza = ({ pizza }) => {
   const { name, img, ingredients, price, desc } = pizza;
 
@@ -48,5 +51,36 @@ const CardPizza = ({ pizza }) => {
   );
 };
 
+export default CardPizza;*/
+
+// src/components/CardPizza.jsx
+import React from 'react';
+import { formatPrice } from '../helpers/formatPrice'; // Asumiendo que usas este helper
+
+const CardPizza = ({ pizza }) => {
+  return (
+    <div className="card">
+      <img src={pizza.img} className="card-img-top" alt={pizza.name} />
+      <div className="card-body">
+        <h5 className="card-title text-capitalize">{pizza.name}</h5>
+        <hr />
+        <p className="card-text">
+          <strong>Ingredientes:</strong>
+        </p>
+        <ul>
+          {pizza.ingredients.map((ingredient, i) => (
+            <li key={i} className="text-capitalize">🍕 {ingredient}</li>
+          ))}
+        </ul>
+      </div>
+      <div className="card-footer text-center">
+        <h4 className="card-text">{formatPrice(pizza.price)}</h4>
+        <button className="btn btn-primary">Añadir al Carrito</button>
+      </div>
+    </div>
+  );
+};
+
 export default CardPizza;
+
 

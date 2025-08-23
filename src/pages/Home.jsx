@@ -30,7 +30,9 @@ const Home = () => {
   );
 };
 
-export default Home;*/
+export default Home;
+
+
 import { pizzas } from "../pizzas";
 import CardPizza from "./CardPizza";
 
@@ -48,4 +50,57 @@ const Home = () => {
   );
 };
 
+export default Home;*/
+// src/pages/Home.jsx
+
+import { useState, useEffect } from 'react';
+import CardPizza from '../components/CardPizza'; // Asegúrate que la ruta sea correcta
+
+const Home = () => {
+  const [pizzas, setPizzas] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const getPizzas = async () => {
+      try {
+        const response = await fetch('http://localhost:5000/api/pizzas');
+        if (!response.ok) {
+          throw new Error('La respuesta de la red no fue exitosa');
+        }
+        const data = await response.json();
+        setPizzas(data);
+      } catch (error) {
+        setError(error.message);
+        console.error("Error al obtener las pizzas:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getPizzas();
+  }, []); // El array vacío asegura que el efecto se ejecute solo una vez
+
+  if (loading) {
+    return <p>Cargando pizzas...</p>;
+  }
+
+  if (error) {
+    return <p>Error: {error}</p>;
+  }
+
+  return (
+    <div className="container my-4">
+      <div className="row">
+        {pizzas.map((pizza) => (
+          <div className="col-md-4 mb-4" key={pizza.id}>
+            <CardPizza pizza={pizza} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 export default Home;
+

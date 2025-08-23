@@ -1,7 +1,7 @@
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { Button, Nav, Navbar as BsNavbar, Container } from 'react-bootstrap';
-import formatPrice from '../helpers/formatPrice';
+import { formatPrice } from  '../helpers/formatPrice';
 
 const Navbar = () => {
   const total = 25000;

@@ -1,22 +1,18 @@
+// src/App.jsx
 
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-// import Home from './pages/Home';
-// import RegisterPage from './pages/RegisterPage';
-//import LoginPage from './pages/LoginPage';
-import Cart from "./components/Cart";
+import Footer from "./components/Footer";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home"; 
 
 const App = () => {
   return (
     <div>
       <Navbar />
-      {/* <Home /> */}
-      {/* <RegisterPage /> */}
-      {/*<LoginPage />*/}
-       <Cart />
+      <Home />
       <Footer />
     </div>
   );
 };
 
 export default App;
+
