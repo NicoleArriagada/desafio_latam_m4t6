@@ -50,7 +50,10 @@ const Home = () => {
   );
 };
 
-export default Home;*/
+export default Home;
+
+--
+
 // src/pages/Home.jsx
 
 import { useState, useEffect } from 'react';
@@ -94,6 +97,42 @@ const Home = () => {
       <div className="row">
         {pizzas.map((pizza) => (
           <div className="col-md-4 mb-4" key={pizza.id}>
+            <CardPizza pizza={pizza} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Home;
+*/
+// src/pages/Home.jsx
+// src/pages/Home.jsx
+import { useEffect, useState } from "react";
+import CardPizza from "../components/CardPizza"; 
+
+const Home = () => {
+  const [pizzas, setPizzas] = useState([]);
+
+  useEffect(() => {
+    const getPizzas = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/pizzas");
+        const data = await response.json();
+        setPizzas(data);
+      } catch (error) {
+        console.error("Error al obtener las pizzas:", error);
+      }
+    };
+    getPizzas();
+  }, []);
+
+  return (
+    <div className="container mt-4">
+      <div className="row">
+        {pizzas.map((pizza) => (
+          <div key={pizza.id} className="col-md-4 mb-4">
             <CardPizza pizza={pizza} />
           </div>
         ))}

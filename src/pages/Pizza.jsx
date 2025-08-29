@@ -47,7 +47,10 @@ const Pizza = () => {
   );
 };
 
-export default Pizza;*/
+export default Pizza;
+
+--
+
 import { useState, useEffect } from 'react';
 import { formatPrice } from '../helpers/formatPrice'; // Importa tu helper para formatear precios
 
@@ -113,6 +116,62 @@ const Pizza = () => {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Pizza;
+*/
+// src/pages/Pizza.jsx
+// src/pages/Pizza.jsx
+import { useEffect, useState } from "react";
+
+const Pizza = () => {
+  const [pizza, setPizza] = useState(null);
+  const pizzaId = "p001"; // El ID es fijo para este hito [cite: 116]
+
+  useEffect(() => {
+    const getPizzaDetails = async () => {
+      try {
+        const response = await fetch(`http://localhost:5000/api/pizzas/${pizzaId}`);
+        const data = await response.json();
+        setPizza(data);
+      } catch (error) {
+        console.error("Error al obtener los detalles de la pizza:", error);
+      }
+    };
+    getPizzaDetails();
+  }, []);
+
+  if (!pizza) {
+    return <div className="text-center mt-5">Cargando...</div>;
+  }
+
+  return (
+    <div className="container mt-5">
+      <div className="row">
+        <div className="col-md-6">
+          <img src={pizza.image} alt={pizza.name} className="img-fluid" />
+        </div>
+        <div className="col-md-6">
+          <h2>{pizza.name} [cite: 118]</h2>
+          <p>
+            <strong>Precio:</strong> ${pizza.price} [cite: 119]
+          </p>
+          <p>
+            <strong>Descripción:</strong> {pizza.description} [cite: 123]
+          </p>
+          <p>
+            <strong>Ingredientes:</strong>
+          </p>
+          <ul>
+            {pizza.ingredients.map((ingredient, index) => (
+              <li key={index}>{ingredient} [cite: 122]</li>
+            ))}
+          </ul>
+          <button className="btn btn-success">Añadir al carrito</button>
         </div>
       </div>
     </div>
